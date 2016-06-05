@@ -2,7 +2,7 @@ Welcome to the SOA_Final wiki!
 
 1.获得某银行所有理财数量
 
-url:/bank/get_count/<int:bank_id>/
+url:/bank/check_bank/<int:bank_id>/(ps:这个接口地址修改了）
 
 参数 bank_id:银行编号
 
@@ -14,7 +14,7 @@ url:/bank/get_count/<int:bank_id>/
 
 示例：
 
-http://127.0.0.1:5000/bank/get_count/1/
+http://127.0.0.1:5000/bank/check_bank/1/
 
 {"count": 42} 
 
@@ -133,7 +133,7 @@ http://127.0.0.1:5000/bank/get_detail/BBWL63/
 
 4.请求更新某银行的数据
 
-url:/bank/get_count/<int:bank_id>/
+url:/bank/check_bank/<int:bank_id>/
 
 参数 bank_id:银行编号
 
@@ -145,7 +145,7 @@ url:/bank/get_count/<int:bank_id>/
 
 示例：
 
-http://127.0.0.1:5000/bank/get_count/1/
+http://127.0.0.1:5000/bank/check_bank/1/
 
 {
     'update':9
