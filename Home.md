@@ -1,15 +1,16 @@
 Welcome to the SOA_Final wiki!
-Welcome to the SOA_Final wiki!
 
 1.获得某银行所有理财数量
 
-url:/bank/get_count/<int:bank_type>/
+url:/bank/get_count/<int:bank_id>/
 
-参数 bank_type:银行编号
+参数 bank_id:银行编号
+
+方法：GET
 
 编号 {1: '中国工商银行', 2: '中国农业银行', 3: '中国建设银行', 4: '交通银行'}
 
-返回值：{"count":理财数量（int）}
+返回值：{"count":理财数量(int)}
 
 示例：
 
@@ -20,11 +21,13 @@ http://127.0.0.1:5000/bank/get_count/1/
 
 2.获得某银行理财列表
 
-url:/bank/get_records/<int:bank_type>/<int:page_num>/<int:page_size>/
+url:/bank/get_records/<int:bank_id>/<int:page_num>/<int:page_size>/
 
-参数 bank_type:同1 page_num:页码号（以每页14条数据为基准） page_size:这次请求给多少条数据
+参数 bank_id:同1 page_num:页码号(以每页14条数据为基准) page_size:这次请求给多少条数据
 
-返回值 [{"ID": 理财产品ID（string）, "product_name":理财产品名（string）, "rate":利率（string）}，...]
+方法：GET
+
+返回值 [{"ID": 理财产品ID(string), "product_name":理财产品名(string), "rate":利率(string)}，...]
 
 示例：
 
@@ -108,7 +111,9 @@ url:/get_detail/<string:ID>/
 
 参数 ID：理财产品ID
 
-返回值：{"currenices": 货币种类（string）, "product_name": 理财产品名（string）, "interest_rate": 收益率（string）, "start_amount": 起投金额（string）, "duration": 理财周期（string）, "type":是否保本（string）, "url": 购买链接（string）}
+方法：GET
+
+返回值：{"currenices": 货币种类(string), "product_name": 理财产品名(string), "interest_rate": 收益率(string), "start_amount": 起投金额(string), "duration": 理财周期(string), "type":是否保本(string), "url": 购买链接(string)}
 
 如果ID对应的理财产品不存在，返回{'Error': '404'}
 
@@ -124,4 +129,24 @@ http://127.0.0.1:5000/bank/get_detail/BBWL63/
     "duration":"至少6天",
     "type":"非保本",
     "url":"http://www.icbc.com.cn/icbc/%E7%BD%91%E4%B8%8A%E7%90%86%E8%B4%A2/%E7%90%86%E8%B4%A2%E4%BA%A7%E5%93%81/%E4%BA%A7%E5%93%81%E9%A2%84%E8%A7%88.htm?productId=BBWL63"
+}
+
+4.请求更新某银行的数据
+
+url:/bank/get_count/<int:bank_id>/
+
+参数 bank_id:银行编号
+
+方法：PUT
+
+编号 {1: '中国工商银行', 2: '中国农业银行', 3: '中国建设银行', 4: '交通银行'}
+
+返回值：{'update_count':新增条数(int)}
+
+示例：
+
+http://127.0.0.1:5000/bank/get_count/1/
+
+{
+    'update':9
 }
