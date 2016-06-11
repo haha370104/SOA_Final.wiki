@@ -15,9 +15,9 @@ url:/bank/check_bank/<int:bank_id>/(ps:这个接口地址修改了）
 示例：
 
 http://127.0.0.1:5000/bank/check_bank/1/
-
+```json
 {"count": 42} 
-
+```
 
 2.获得某银行理财列表
 
