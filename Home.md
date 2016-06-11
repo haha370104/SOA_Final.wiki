@@ -32,7 +32,7 @@ url:/bank/get_records/<int:bank_id>/<int:page_num>/<int:page_size>/
 示例：
 
 http://127.0.0.1:5000/bank/get_records/1/2/14/
-
+```json
 [
     {
         "ID":"BBWL63",
@@ -104,7 +104,7 @@ http://127.0.0.1:5000/bank/get_records/1/2/14/
         "product_name":"个人增利40天",
         "rate":"3.5%"
     }
-
+```
 3.返回某理财产品详细信息
 
 url:/get_detail/<string:ID>/
@@ -120,7 +120,7 @@ url:/get_detail/<string:ID>/
 示例：
 
 http://127.0.0.1:5000/bank/get_detail/BBWL63/
-
+```json
 {
     "currenices":"人民币",
     "product_name":"保本稳利63天",
@@ -130,7 +130,7 @@ http://127.0.0.1:5000/bank/get_detail/BBWL63/
     "type":"非保本",
     "url":"http://www.icbc.com.cn/icbc/%E7%BD%91%E4%B8%8A%E7%90%86%E8%B4%A2/%E7%90%86%E8%B4%A2%E4%BA%A7%E5%93%81/%E4%BA%A7%E5%93%81%E9%A2%84%E8%A7%88.htm?productId=BBWL63"
 }
-
+```
 4.请求更新某银行的数据
 
 url:/bank/check_bank/<int:bank_id>/
@@ -144,55 +144,65 @@ url:/bank/check_bank/<int:bank_id>/
 返回值：{'update_count':新增条数(int)}
 
 示例：
-
+```json
 http://127.0.0.1:5000/bank/check_bank/1/
 
 {
     'update':9
 }
+
+```
 5.制定理财计划
 
-<br>url:/bank/get_plan/<string:bank_id>/<float:money>/<int:day>/<string:curr>/
+url:/bank/get_plan/<string:bank_id>/<float:money>/<int:day>/<string:curr>/
 
-<br>参数 bank_id:可选银行的数组，参考下面示例 money:期望理财金额 day:理财周期 curr:币种
+参数 bank_id:可选银行的数组，参考下面示例 money:期望理财金额 day:理财周期 curr:币种
 
-<br>方法：GET
+方法：GET
 
-<br>编号 {1: '中国工商银行', 2: '中国农业银行', 3: '中国建设银行', 4: '交通银行'}
+编号 {1: '中国工商银行', 2: '中国农业银行', 3: '中国建设银行', 4: '交通银行'}
 
-<br>返回值：
+返回值：
 
-<br>{
-<br>    "plan_details":[
-<br>        {
-<br>            "bank_name":银行名称(string),
-<br>            "ID":理财产品ID(string),
-<br>            "day":持有周期（天）(int)
-<br>        },
-<br>        {
-<br>            "bank_name":银行名称(string),
-<br>            "ID":理财产品ID(string),
-<br>            "day":持有周期（天）(int)
-<br>        },...
-<br>    ],
-<br>    "income":收益(float)
-<br>}
+```json
+{
+    "plan_details":[
+        {
+            "bank_name":银行名称(string),
+            "ID":理财产品ID(string),
+            "day":持有周期（天）(int),
+			"url":url
+        },
+        {
+            "bank_name":银行名称(string),
+            "ID":理财产品ID(string),
+            "day":持有周期（天）(int),
+			"url":url
+        },...
+    ],
+    "income":收益(float)
+}
+```
 
-<br>示例：
+示例：
 
-<br>http://127.0.0.1:5000/bank/get_plan/[1,2,3]/50000/100/人民币/
-<br>{
-<br>    "plan_details":[
-<br>        {
-<br>            "bank_name":"中国农业银行",
-<br>            "ID":"ABC123",
-<br>            "day":"50"
-<br>        },
-<br>        {
-<br>            "bank_name":"中国建设银行",
-<br>            "ID":"CCB123",
-<br>            "day":"50"
-<br>        }
-<br>    ],
-<br>    "income":5000.0
-<br>}
+http://127.0.0.1:5000/bank/get_plan/[1,2,3]/50000/100/人民币/
+```json
+{
+    "plan_details":[
+        {
+            "bank_name":"中国农业银行",
+            "ID":"ABC123",
+            "day":"50",
+			"url":"http://xxxx"
+        },
+        {
+            "bank_name":"中国建设银行",
+            "ID":"CCB123",
+            "day":"50",
+			"url":"http://xxxx"
+        }
+    ],
+    "income":5000.0
+}
+```
