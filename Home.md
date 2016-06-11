@@ -150,3 +150,49 @@ http://127.0.0.1:5000/bank/check_bank/1/
 {
     'update':9
 }
+5.制定理财计划
+
+<br>url:/bank/get_plan/<string:bank_id>/<float:money>/<int:day>/<string:curr>/
+
+<br>参数 bank_id:可选银行的数组，参考下面示例 money:期望理财金额 day:理财周期 curr:币种
+
+<br>方法：GET
+
+<br>编号 {1: '中国工商银行', 2: '中国农业银行', 3: '中国建设银行', 4: '交通银行'}
+
+<br>返回值：
+
+<br>{
+<br>    "plan_details":[
+<br>        {
+<br>            "bank_name":银行名称(string),
+<br>            "ID":理财产品ID(string),
+<br>            "day":持有周期（天）(int)
+<br>        },
+<br>        {
+<br>            "bank_name":银行名称(string),
+<br>            "ID":理财产品ID(string),
+<br>            "day":持有周期（天）(int)
+<br>        },...
+<br>    ],
+<br>    "income":收益(float)
+<br>}
+
+<br>示例：
+
+<br>http://127.0.0.1:5000/bank/get_plan/[1,2,3]/50000/100/人民币/
+<br>{
+<br>    "plan_details":[
+<br>        {
+<br>            "bank_name":"中国农业银行",
+<br>            "ID":"ABC123",
+<br>            "day":"50"
+<br>        },
+<br>        {
+<br>            "bank_name":"中国建设银行",
+<br>            "ID":"CCB123",
+<br>            "day":"50"
+<br>        }
+<br>    ],
+<br>    "income":5000.0
+<br>}
