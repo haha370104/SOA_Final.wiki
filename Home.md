@@ -171,13 +171,15 @@ url:/bank/get_plan/<string:bank_id>/<float:money>/<int:day>/<string:curr>/
             "bank_name":银行名称(string),
             "ID":理财产品ID(string),
             "day":持有周期（天）(int),
-			"url":url
+			"url":url,
+            "product_name":理财名称(string)
         },
         {
             "bank_name":银行名称(string),
             "ID":理财产品ID(string),
             "day":持有周期（天）(int),
-			"url":url
+			"url":url,
+            "product_name":理财名称(string)
         },...
     ],
     "income":收益(float)
@@ -194,13 +196,15 @@ http://127.0.0.1:5000/bank/get_plan/[1,2,3]/50000/100/人民币/
             "bank_name":"中国农业银行",
             "ID":"ABC123",
             "day":"50",
-			"url":"http://xxxx"
+			"url":"http://xxxx",
+            "product_name":"xxxx"
         },
         {
             "bank_name":"中国建设银行",
             "ID":"CCB123",
             "day":"50",
-			"url":"http://xxxx"
+			"url":"http://xxxx",
+            "product_name":"xxxx"
         }
     ],
     "income":5000.0
