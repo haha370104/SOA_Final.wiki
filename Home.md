@@ -107,7 +107,7 @@ http://127.0.0.1:5000/bank/get_records/1/2/14/
 ```
 3.返回某理财产品详细信息
 
-url:/get_detail/<string:ID>/
+url:/bank/get_detail/<string:ID>/
 
 参数 ID：理财产品ID
 
