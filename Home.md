@@ -148,7 +148,7 @@ url:/bank/check_bank/<int:bank_id>/
 http://127.0.0.1:5000/bank/check_bank/1/
 
 {
-    'update':9
+    "update":9
 }
 
 ```
